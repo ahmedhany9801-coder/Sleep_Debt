@@ -1298,6 +1298,28 @@ def about_page():
             "**Ahmed Wahba**\n\n"
             "[LinkedIn Profile](https://www.linkedin.com/in/ahmed-wahba-iti/)"
         )
+
+    st.divider()
+
+    # Share / QR code (end of page)
+    st.subheader("Share the Dashboard")
+    qr_img = None
+    for qr_name in ("QR.png", "QR.jpg", "QR.jpeg"):
+        qr_img = _load_image(qr_name)
+        if qr_img is not None:
+            break
+
+    qr_col, txt_col = st.columns([1, 2], gap="large")
+    with qr_col:
+        if qr_img is not None:
+            st.image(qr_img, use_container_width=True)
+        else:
+            st.info("Place `QR.png` in the project folder.")
+    with txt_col:
+        st.markdown(
+            "Scan the QR code with your phone to open the live dashboard.\n\n"
+            "[Open the dashboard](https://sleepdebt-yq9ptishkavbt4hnvf8teg.streamlit.app/)"
+        )
 ##############################################################################################################################
 
 
